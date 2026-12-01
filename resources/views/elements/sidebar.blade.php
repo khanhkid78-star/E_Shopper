@@ -41,9 +41,13 @@
 
 						</div><!--/category-products-->
 					
+						
 						<div class="brands_products"><!--brands_products-->
-							<h2>Brands</h2>
+
+							<h2>Thương hiệu sản phẩm</h2>
+
 							<div class="brands-name">
+
 								<ul class="nav nav-pills nav-stacked">
 
 									@isset($brand)
@@ -51,11 +55,13 @@
 										@forelse($brand as $key => $brand_item)
 
 											<li>
-												<a href="#">
+
+												<a href="{{ url('/thuong-hieu-san-pham/'.$brand_item->brand_slug) }}">
 
 													{{ $brand_item->brand_name }}
 
 												</a>
+
 											</li>
 
 										@empty
@@ -73,7 +79,9 @@
 								</ul>
 
 							</div>
+
 						</div><!--/brands_products-->
+
 						
 						<div class="price-range"><!--price-range-->
 							<h2>Price Range</h2>
