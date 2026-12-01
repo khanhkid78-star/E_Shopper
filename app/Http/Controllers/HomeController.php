@@ -3,11 +3,19 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        return view('pages.home');
+        
+        $cate_product = DB::table('tbl_category_product')
+            ->where('category_status', 1)
+            ->orderBy('category_id', 'desc')
+            ->get();
+
+        return view('pages.home')
+            ->with('category', $cate_product);
     }
 }
