@@ -106,6 +106,93 @@ class BrandProductController extends Controller
 
 
     
+    public function editBrandProduct($brand_product_id)
+    {
+        
+        $check = $this->AuthLogin();
+
+        if ($check) {
+            return $check;
+        }
+
+        
+        $brand = Brand::findOrFail($brand_product_id);
+
+        
+        return view('admin.edit_brand_product', compact('brand'));
+    }
+
+    public function updateBrandProduct(Request $request, $brand_product_id)
+    {
+    
+        $check = $this->AuthLogin();
+
+        if ($check) {
+            return $check;
+        }
+
+        
+        $brand = Brand::findOrFail($brand_product_id);
+
+    
+        $validated = $request->validate([
+
+            'brand_product_name' =>
+                'required|string|max:255',
+
+            'brand_slug' =>
+                'required|string|max:255|unique:tbl_brand,brand_slug,' . $brand_product_id . ',brand_id',
+
+            'brand_product_desc' =>
+                'required|string',
+
+            'brand_product_status' =>
+                'required|in:0,1'
+
+        ]);
+
+        
+        $brand->brand_name =
+            $validated['brand_product_name'];
+
+      
+        $brand->brand_slug =
+            $validated['brand_slug'];
+
+       
+        $brand->brand_desc =
+            $validated['brand_product_desc'];
+
+        $brand->brand_status =
+            $validated['brand_product_status'];
+
+        
+        $brand->save();
+
+        return redirect('/all-brand-product')
+            ->with('message', 'Cập nhật thương hiệu sản phẩm thành công!');
+    }
+
+
+    public function deleteBrandProduct($brand_product_id)
+    {
+        
+        $check = $this->AuthLogin();
+
+        if ($check) {
+            return $check;
+        }
+
+    
+        $brand = Brand::findOrFail($brand_product_id);
+
+        
+        $brand->delete();
+
+        return redirect('/all-brand-product')
+            ->with('message', 'Xóa thương hiệu sản phẩm thành công!');
+    }
+    
     public function unactiveBrandProduct($brand_product_id)
     {
         $check = $this->AuthLogin();

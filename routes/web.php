@@ -65,3 +65,10 @@ Route::get('/unactive-brand-product/{brand_product_id}', [BrandProductController
 
 // Hiển thị thương hiệu
 Route::get('/active-brand-product/{brand_product_id}', [BrandProductController::class, 'activeBrandProduct']);
+
+Route::get('/edit-brand-product/{brand_product_id}', [BrandProductController::class, 'editBrandProduct']);
+
+// Xử lý cập nhật thương hiệu
+Route::post('/update-brand-product/{brand_product_id}', [BrandProductController::class, 'updateBrandProduct']);
+
+Route::delete('/delete-brand-product/{brand_product_id}', [BrandProductController::class, 'deleteBrandProduct']);
