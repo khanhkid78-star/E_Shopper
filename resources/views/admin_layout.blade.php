@@ -94,6 +94,34 @@ Smartphone Compatible web template, free webdesigns for Nokia, Samsung, LG, Sony
                     </a>
                 </li>
 
+
+                <!-- DANH MỤC SẢN PHẨM -->
+                <li class="sub-menu">
+
+                    <a href="javascript:;">
+                        <i class="fa fa-tags"></i>
+                        <span>Danh mục sản phẩm</span>
+                    </a>
+
+                    <ul class="sub">
+
+                        <li>
+                            <a href="{{ url('/add-category-product') }}">
+                                Thêm danh mục
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url('/all-category-product') }}">
+                                Liệt kê danh mục
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
                 <!-- UI ELEMENTS -->
                 <li class="sub-menu">
                     <a href="javascript:;">

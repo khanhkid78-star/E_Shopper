@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AdminController;
 
@@ -33,3 +34,19 @@ Route::get('/news', function () {
 Route::get('/contact', function () {
     return view('pages.contact');
 });
+
+
+// Hiển thị form thêm danh mục
+Route::get('/add-category-product', [CategoryProductController::class, 'addCategoryProduct']);
+
+// Hiển thị danh sách danh mục
+Route::get('/all-category-product', [CategoryProductController::class, 'allCategoryProduct']);
+
+// Lưu danh mục sản phẩm
+Route::post('/save-category-product', [CategoryProductController::class, 'saveCategoryProduct']);
+
+// Ẩn danh mục
+Route::get('/unactive-category-product/{category_id}', [CategoryProductController::class, 'unactiveCategoryProduct']);
+
+// Hiển thị danh mục
+Route::get('/active-category-product/{category_id}',[CategoryProductController::class, 'activeCategoryProduct']);
