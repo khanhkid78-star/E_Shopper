@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CategoryProductController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\BrandProductController;
 
 // Trang chủ
 Route::get('/', [HomeController::class, 'index']);
@@ -50,3 +51,17 @@ Route::get('/unactive-category-product/{category_id}', [CategoryProductControlle
 
 // Hiển thị danh mục
 Route::get('/active-category-product/{category_id}',[CategoryProductController::class, 'activeCategoryProduct']);
+
+Route::get('/add-brand-product', [BrandProductController::class, 'addBrandProduct']);
+
+// Hiển thị danh sách thương hiệu
+Route::get('/all-brand-product', [BrandProductController::class, 'allBrandProduct']);
+
+// Lưu thương hiệu
+Route::post('/save-brand-product', [BrandProductController::class, 'saveBrandProduct']);
+
+// Ẩn thương hiệu
+Route::get('/unactive-brand-product/{brand_product_id}', [BrandProductController::class, 'unactiveBrandProduct']);
+
+// Hiển thị thương hiệu
+Route::get('/active-brand-product/{brand_product_id}', [BrandProductController::class, 'activeBrandProduct']);
